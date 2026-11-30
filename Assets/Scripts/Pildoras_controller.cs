@@ -1,5 +1,7 @@
 
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 
 public class Pildoras_controller : MonoBehaviour
 {
@@ -14,7 +16,6 @@ public class Pildoras_controller : MonoBehaviour
 
     [SerializeField] private Color colorLuzObjetivo = Color.white;
     [SerializeField] private float intensidadLuzObjetivo = 0.2f;
-
     [SerializeField] private float rangoLuzObjetivo = 10f;
 
     [SerializeField, Range(1f, 179f)]
@@ -32,6 +33,29 @@ public class Pildoras_controller : MonoBehaviour
     [Header("Transicion de los efectos")]
     [SerializeField] private float duracionTransicion = 4f;
 
+    [Header("Sistema de musica")]
+    [SerializeField] private Musica_controller sistemaMusica;
+
+    [Header("Sonidos aleatorios")]
+    [SerializeField] private Transform jugador;
+    [SerializeField] private GameObject[] sonidosAleatorios;
+    [SerializeField] private float radioAlrededorJugador = 15f;
+
+    [Header("Cantidad de sonidos simultaneos")]
+    [SerializeField, Min(1)]
+    private int maxSonidosSimultaneos = 3;
+
+    [Header("Frecuencia de los sonidos")]
+    [SerializeField] private float esperaPrimeraReproduccion = 25f;
+    [SerializeField] private float intervaloInicial = 15f;
+    [SerializeField] private float reduccionIntervalo = 2f;
+    [SerializeField] private float intervaloMinimo = 4f;
+
+    [Header("Audio espacial 3D")]
+    [SerializeField] private float distanciaMinimaAudio = 1f;
+    [SerializeField] private float distanciaMaximaAudio = 25f;
+    [SerializeField] private float alturaSonido = 0f;
+
     private Material materialNubes;
 
     private float intensidadArcoirisInicial;
@@ -48,11 +72,27 @@ public class Pildoras_controller : MonoBehaviour
     private float exposicionSkyboxInicial;
 
     private bool efectoActivado = false;
-
     private float tiempoInicio;
+
+    private float tiempoRestanteSonido;
+    private float intervaloActual;
+
+    private bool advertenciaSonidosMostrada;
+
+    private readonly List<GameObject> sonidosEnReproduccion =
+        new List<GameObject>();
 
     private void Start()
     {
+        if (jugador == null)
+        {
+            GameObject objetoJugador =
+                GameObject.FindGameObjectWithTag("Player");
+
+            if (objetoJugador != null)
+                jugador = objetoJugador.transform;
+        }
+
         if (renderizadorNubes != null)
         {
             materialNubes = renderizadorNubes.material;
@@ -77,6 +117,7 @@ public class Pildoras_controller : MonoBehaviour
         if (RenderSettings.skybox != null)
         {
             skyboxMaterial = new Material(RenderSettings.skybox);
+            RenderSettings.skybox = skyboxMaterial;
 
             if (skyboxMaterial.HasProperty("_Exposure"))
             {
@@ -91,6 +132,12 @@ public class Pildoras_controller : MonoBehaviour
         if (!efectoActivado)
             return;
 
+        ActualizarEfectos();
+        ActualizarSonidosAleatorios();
+    }
+
+    private void ActualizarEfectos()
+    {
         float progreso = ObtenerProgreso();
 
         if (materialNubes != null)
@@ -149,9 +196,9 @@ public class Pildoras_controller : MonoBehaviour
 
         if (modificarExposicionSkybox &&
             skyboxMaterial != null &&
-            RenderSettings.skybox.HasProperty("_Exposure"))
+            skyboxMaterial.HasProperty("_Exposure"))
         {
-            RenderSettings.skybox.SetFloat(
+            skyboxMaterial.SetFloat(
                 "_Exposure",
                 Mathf.Lerp(
                     exposicionSkyboxInicial,
@@ -186,5 +233,190 @@ public class Pildoras_controller : MonoBehaviour
 
         efectoActivado = true;
         tiempoInicio = Time.time;
+
+        intervaloActual = intervaloInicial;
+        tiempoRestanteSonido = esperaPrimeraReproduccion;
+
+        if (sistemaMusica != null)
+        {
+            sistemaMusica.ReproducirMusicaPildora();
+        }
+    }
+
+    private void ActualizarSonidosAleatorios()
+    {
+        if (jugador == null)
+            return;
+
+        sonidosEnReproduccion.RemoveAll(
+            sonido => sonido == null
+        );
+
+        if (sonidosAleatorios == null ||
+            sonidosAleatorios.Length == 0)
+        {
+            if (!advertenciaSonidosMostrada)
+            {
+                Debug.LogWarning(
+                    "No hay objetos de sonido asignados."
+                );
+
+                advertenciaSonidosMostrada = true;
+            }
+
+            return;
+        }
+
+        tiempoRestanteSonido -= Time.deltaTime;
+
+        if (tiempoRestanteSonido > 0f)
+            return;
+
+        int espaciosDisponibles =
+            maxSonidosSimultaneos - sonidosEnReproduccion.Count;
+
+        if (espaciosDisponibles > 0)
+        {
+            // Decide aleatoriamente cuantos sonidos crear.
+            int cantidadSonidos = Random.Range(
+                1,
+                espaciosDisponibles + 1
+            );
+
+            for (int i = 0; i < cantidadSonidos; i++)
+            {
+                ReproducirSonidoAleatorio();
+            }
+        }
+
+        intervaloActual = Mathf.Max(
+            intervaloMinimo,
+            intervaloActual - reduccionIntervalo
+        );
+
+        tiempoRestanteSonido = intervaloActual;
+    }
+
+    private void ReproducirSonidoAleatorio()
+    {
+        if (sonidosAleatorios == null ||
+            sonidosAleatorios.Length == 0)
+            return;
+
+        if (sonidosEnReproduccion.Count >=
+            maxSonidosSimultaneos)
+            return;
+
+        int indiceInicial = Random.Range(
+            0,
+            sonidosAleatorios.Length
+        );
+
+        GameObject sonidoElegido = null;
+
+        for (int i = 0; i < sonidosAleatorios.Length; i++)
+        {
+            int indice = (indiceInicial + i) %
+                         sonidosAleatorios.Length;
+
+            if (sonidosAleatorios[indice] != null)
+            {
+                sonidoElegido = sonidosAleatorios[indice];
+                break;
+            }
+        }
+
+        if (sonidoElegido == null)
+            return;
+
+        Vector2 posicionAleatoria =
+            Random.insideUnitCircle * radioAlrededorJugador;
+
+        Vector3 posicionSonido = jugador.position +
+         new Vector3(
+             posicionAleatoria.x,
+             0f,
+             posicionAleatoria.y
+         );
+
+        posicionSonido.y += alturaSonido;
+        GameObject nuevoSonido = Instantiate(
+            sonidoElegido,
+            posicionSonido,
+            sonidoElegido.transform.rotation
+        );
+
+        nuevoSonido.SetActive(true);
+
+        AudioSource[] fuentesAudio =
+            nuevoSonido.GetComponentsInChildren<AudioSource>(true);
+
+        bool tieneAudioValido = false;
+
+        foreach (AudioSource fuente in fuentesAudio)
+        {
+            if (fuente == null ||
+                fuente.clip == null ||
+                !fuente.gameObject.activeInHierarchy ||
+                !fuente.enabled)
+                continue;
+
+            fuente.spatialBlend = 1f;
+            fuente.minDistance = distanciaMinimaAudio;
+            fuente.maxDistance = distanciaMaximaAudio;
+            fuente.dopplerLevel = 0f;
+
+            fuente.Play();
+
+            if (fuente.isPlaying)
+                tieneAudioValido = true;
+        }
+
+        if (!tieneAudioValido)
+        {
+            Debug.LogWarning(
+                "El objeto " + sonidoElegido.name +
+                " no tiene ningun AudioSource reproduciendose."
+            );
+
+            Destroy(nuevoSonido);
+            return;
+        }
+
+        sonidosEnReproduccion.Add(nuevoSonido);
+
+        StartCoroutine(
+            EliminarCuandoTerminen(nuevoSonido, fuentesAudio)
+        );
+    }
+
+    private IEnumerator EliminarCuandoTerminen(
+        GameObject objetoSonido,
+        AudioSource[] fuentes
+    )
+    {
+        bool reproduciendo;
+
+        do
+        {
+            reproduciendo = false;
+
+            foreach (AudioSource fuente in fuentes)
+            {
+                if (fuente != null && fuente.isPlaying)
+                {
+                    reproduciendo = true;
+                    break;
+                }
+            }
+
+            yield return null;
+
+        } while (reproduciendo);
+
+        sonidosEnReproduccion.Remove(objetoSonido);
+
+        if (objetoSonido != null)
+            Destroy(objetoSonido);
     }
 }
