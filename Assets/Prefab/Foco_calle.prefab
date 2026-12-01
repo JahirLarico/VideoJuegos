@@ -225,7 +225,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Luz_calle_controller
   luzPrincipal: {fileID: 0}
   intensidadUmbralNoche: 2
-  luzFarol: {fileID: 0}
+  luzFarol: {fileID: 4439846132366239606}
 --- !u!4 &3370747321116693544 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -5278083083768899397, guid: c9860748a7a3bca4fa010da7aec3104a, type: 3}
