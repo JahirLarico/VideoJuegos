@@ -44,7 +44,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.7748865, b: 0.3160377, a: 1}
-  m_Intensity: 30000
+  m_Intensity: 3000
   m_Range: 1000
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -53,7 +53,7 @@ Light:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.642
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 1
+  m_AdditionalLightsShadowResolutionTier: 0
   m_CustomShadowLayers: 0
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
@@ -205,6 +205,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c9860748a7a3bca4fa010da7aec3104a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6187469066476128568}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c9860748a7a3bca4fa010da7aec3104a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5637786957827809530}
   m_SourcePrefab: {fileID: 100100000, guid: c9860748a7a3bca4fa010da7aec3104a, type: 3}
 --- !u!1 &1496987709237588418 stripped
 GameObject:
@@ -226,6 +229,28 @@ MonoBehaviour:
   luzPrincipal: {fileID: 0}
   intensidadUmbralNoche: 2
   luzFarol: {fileID: 4439846132366239606}
+--- !u!64 &5637786957827809530
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496987709237588418}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2125287788285335838, guid: c9860748a7a3bca4fa010da7aec3104a, type: 3}
 --- !u!4 &3370747321116693544 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -5278083083768899397, guid: c9860748a7a3bca4fa010da7aec3104a, type: 3}

@@ -1,16 +1,8 @@
 
 using System.Collections;
 using UnityEngine;
-using TMPro;
-public class Personaje2_controller : MonoBehaviour
+public class Personaje2_controller : Interactuable_controller
 {
-    [Header("Deteccion del jugador")]
-    [SerializeField] private string tagJugador = "Player";
-
-    [Header("Interaccion")]
-    [SerializeField] private KeyCode teclaInteraccion = KeyCode.E;
-    [SerializeField] private TMP_Text textoInteraccion;
-
     [Header("Sistema de dialogos")]
     [SerializeField] private Dialogo_controller sistemaDialogos;
 
@@ -23,31 +15,28 @@ public class Personaje2_controller : MonoBehaviour
     [Header("Desbloqueo de la pildora")]
     [SerializeField] private Inventario_hud inventario;
 
-    private bool jugadorCerca;
     private bool dialogoIniciado;
     private bool conversacionFinalizada;
 
-    private void Start()
+    public override string TextoInteraccion
     {
-        if (textoInteraccion != null)
-            textoInteraccion.gameObject.SetActive(false);
+        get { return "Hablar"; }
     }
 
-    private void Update()
+    public override bool PuedeInteractuar
     {
-        if (!jugadorCerca)
-            return;
+        get
+        {
+            return !dialogoIniciado && !conversacionFinalizada;
+        }
+    }
 
+    public override void Interactuar()
+    {
         if (dialogoIniciado || conversacionFinalizada)
             return;
 
-        if (Dialogo_controller.ControlesBloqueados)
-            return;
-
-        if (Input.GetKeyDown(teclaInteraccion))
-        {
-            IniciarConversacion();
-        }
+        IniciarConversacion();
     }
 
     private void IniciarConversacion()
@@ -82,9 +71,6 @@ public class Personaje2_controller : MonoBehaviour
 
         dialogoIniciado = true;
 
-        if (textoInteraccion != null)
-            textoInteraccion.gameObject.SetActive(false);
-
         StartCoroutine(EsperarFinalDialogo());
     }
 
@@ -106,31 +92,5 @@ public class Personaje2_controller : MonoBehaviour
         {
             Debug.LogWarning("No hay Inventario_hud asignado.");
         }
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (!other.CompareTag(tagJugador))
-            return;
-
-        jugadorCerca = true;
-
-        if (!dialogoIniciado && !conversacionFinalizada &&
-            textoInteraccion != null)
-        {
-            textoInteraccion.text = "(E) Hablar";
-            textoInteraccion.gameObject.SetActive(true);
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (!other.CompareTag(tagJugador))
-            return;
-
-        jugadorCerca = false;
-
-        if (textoInteraccion != null)
-            textoInteraccion.gameObject.SetActive(false);
     }
 }

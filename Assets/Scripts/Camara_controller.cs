@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class Camara_controller : MonoBehaviour
@@ -24,14 +25,11 @@ public class Camara_controller : MonoBehaviour
 
     void Update()
     {
-        if (Dialogo_controller.ControlesBloqueados)
+        if (Menu_pause_controller.JuegoPausado)
             return;
 
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
+        if (Dialogo_controller.ControlesBloqueados)
+            return;
 
         if (Input.GetMouseButtonDown(0))
         {
