@@ -17,6 +17,9 @@ public class Jugador_controller : MonoBehaviour
     private Vector3 velocidadVertical;
     private Transform camara;
 
+    [Header("Control de uso obligatorio de la pildora")]
+    [SerializeField] private Uso_obligatorio_controller controladorUsoPildora;
+
     void Start()
     {
         controlador = GetComponent<CharacterController>();
@@ -29,6 +32,14 @@ public class Jugador_controller : MonoBehaviour
 
     void Update()
     {
+
+        if (Menu_pause_controller.JuegoPausado ||
+    Dialogo_controller.ControlesBloqueados ||
+    (controladorUsoPildora != null && controladorUsoPildora.UsoPendiente))
+        {
+            return;
+        }
+
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
 

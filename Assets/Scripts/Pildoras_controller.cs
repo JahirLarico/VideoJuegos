@@ -2,6 +2,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.Events;
 
 public class Pildoras_controller : MonoBehaviour
 {
@@ -35,6 +36,9 @@ public class Pildoras_controller : MonoBehaviour
 
     [Header("Sistema de musica")]
     [SerializeField] private Musica_controller sistemaMusica;
+
+    [Header("Evento de uso de la pildora")]
+    [SerializeField] private UnityEvent eventoPildoraUtilizada;
 
     [Header("Sonidos aleatorios")]
     [SerializeField] private Transform jugador;
@@ -223,6 +227,8 @@ public class Pildoras_controller : MonoBehaviour
 
     public void UsarPildora()
     {
+        eventoPildoraUtilizada?.Invoke();
+
         ActivarEfecto();
     }
 
@@ -243,6 +249,70 @@ public class Pildoras_controller : MonoBehaviour
         }
     }
 
+    public void RestaurarEfecto()
+    {
+        efectoActivado = false;
+
+        if (materialNubes != null)
+        {
+            materialNubes.SetFloat(
+                "_Brillo_arcoiris",
+                intensidadArcoirisInicial
+            );
+
+            intensidadArcoirisActual = intensidadArcoirisInicial;
+        }
+
+        if (luzEscena != null)
+        {
+            luzEscena.color = colorLuzInicial;
+            luzEscena.intensity = intensidadLuzInicial;
+            luzEscena.range = rangoLuzInicial;
+            luzEscena.spotAngle = anguloSpotInicial;
+        }
+
+        RenderSettings.ambientLight = colorAmbientalInicial;
+
+        if (skyboxMaterial != null &&
+            skyboxMaterial.HasProperty("_Exposure"))
+        {
+            skyboxMaterial.SetFloat(
+                "_Exposure",
+                exposicionSkyboxInicial
+            );
+        }
+
+        foreach (GameObject sonido in sonidosEnReproduccion)
+        {
+            if (sonido == null)
+                continue;
+
+            AudioSource[] fuentes =
+                sonido.GetComponentsInChildren<AudioSource>(true);
+
+            foreach (AudioSource fuente in fuentes)
+            {
+                if (fuente != null)
+                    fuente.Stop();
+            }
+
+            Destroy(sonido);
+        }
+
+        sonidosEnReproduccion.Clear();
+
+        intervaloActual = intervaloInicial;
+        tiempoRestanteSonido = esperaPrimeraReproduccion;
+
+        if (sistemaMusica != null)
+        {
+            sistemaMusica.RestaurarMusicaInicial();
+        }
+
+        DynamicGI.UpdateEnvironment();
+
+        Debug.Log("Efecto de la pildora restaurado completamente.");
+    }
     private void ActualizarSonidosAleatorios()
     {
         if (jugador == null)

@@ -151,11 +151,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76f119403f91bc548940020097852ec7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Jugador_controller
-  velocidad: 120
+  velocidad: 200
   gravedad: -228.81
   fuerzaSalto: 20
   teclaCorrer: 304
-  multiplicadorCorrer: 2.5
+  multiplicadorCorrer: 3
+  controladorUsoPildora: {fileID: 2096073496}
 --- !u!143 &21418401
 CharacterController:
   m_ObjectHideFlags: 0
@@ -635,6 +636,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01c2d0e99ee9e6541b7cdb187ce3bfbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventario_hud
+  eventoPildoraDesbloqueada:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2096073496}
+        m_TargetAssemblyTypeName: Uso_obligatorio_controller, Assembly-CSharp
+        m_MethodName: ExigirUsoPildora
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   contornosRanuras:
   - {fileID: 1672706901}
   - {fileID: 1234995101}
@@ -659,7 +675,19 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 126653065}
         m_TargetAssemblyTypeName: Telefono_controller, Assembly-CSharp
-        m_MethodName: UsarTelefono
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1429671909}
+        m_TargetAssemblyTypeName: Llamada_controller, Assembly-CSharp
+        m_MethodName: ContestarLlamada
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -673,7 +701,19 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 580507636}
         m_TargetAssemblyTypeName: Pildoras_controller, Assembly-CSharp
-        m_MethodName: ActivarEfecto
+        m_MethodName: UsarPildora
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2096073496}
+        m_TargetAssemblyTypeName: Uso_obligatorio_controller, Assembly-CSharp
+        m_MethodName: RegistrarUsoPildora
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1719,6 +1759,10 @@ PrefabInstance:
       propertyPath: personajeTrabajo
       value: 
       objectReference: {fileID: 1692982606}
+    - target: {fileID: 8011237055477771006, guid: ce6680a19810f1b4f8778bf71d1a7489, type: 3}
+      propertyPath: controladorUsoPildora
+      value: 
+      objectReference: {fileID: 2096073496}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1729,6 +1773,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1971157898057462162, guid: ce6680a19810f1b4f8778bf71d1a7489, type: 3}
   m_PrefabInstance: {fileID: 232240781}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &234311487
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 234311488}
+  - component: {fileID: 234311490}
+  - component: {fileID: 234311489}
+  m_Layer: 0
+  m_Name: Activar_dialogo_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &234311488
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 234311487}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -616, y: -28, z: -2546}
+  m_LocalScale: {x: 1200, y: 200, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1278223152}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &234311489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 234311487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be0c25ecdb50ee94e9c07703e0f01a14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Activar_dialogo_controller
+  sistemaDialogos: {fileID: 1485078613}
+  dialogos:
+  - posicion: 1
+    nombre: Yo
+    texto: Esto se ejecuta en e l dia dos
+  activarUnaSolaVez: 1
+  controladorUsoPildora: {fileID: 2096073496}
+  controladorDia: {fileID: 253483594}
+  diaNecesario: 2
+--- !u!65 &234311490
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 234311487}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &234366845 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 96c7693725dee6649a372ec0c1e06096, type: 3}
@@ -1946,6 +2065,51 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fa4408799c7d31c4f90d96891aa29991, type: 3}
+--- !u!1 &253483593
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 253483595}
+  - component: {fileID: 253483594}
+  m_Layer: 0
+  m_Name: Dia_controller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &253483594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253483593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e7dd6a93187ad0488301a33abc6fd87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dia_controller
+  diaActual: 1
+--- !u!4 &253483595
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253483593}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 968248009}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &253594528
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4079,6 +4243,110 @@ MonoBehaviour:
   m_EffectColor: {r: 1, g: 0.9019608, b: 0, a: 0.5}
   m_EffectDistance: {x: 4, y: -4}
   m_UseGraphicAlpha: 1
+--- !u!1 &500796912
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 500796913}
+  - component: {fileID: 500796915}
+  - component: {fileID: 500796914}
+  m_Layer: 0
+  m_Name: Punto_llamada_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &500796913
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500796912}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -524, y: 0, z: 35}
+  m_LocalScale: {x: 500, y: 300, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1278223152}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &500796914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500796912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35d1dc98711ffce4a8e1a72b0812dac9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Activador_llamada_controller
+  controladorLlamada: {fileID: 1429671909}
+  historia: {fileID: 1525515411}
+  dialogos:
+  - posicion: 1
+    nombre: Yo
+    texto: "Hola, \xBFqui\xE9n habla?"
+  - posicion: 2
+    nombre: Desconocido
+    texto: "No importa qui\xE9n soy, pero \xBFacaso no necesitas ayuda con tu vida?"
+  - posicion: 2
+    nombre: Desconocido
+    texto: Observo que no te ves nada bien en clases.
+  - posicion: 1
+    nombre: Yo
+    texto: "Puede ser, pero \xBFqu\xE9 clase de ayuda?"
+  - posicion: 2
+    nombre: Desconocido
+    texto: "Nada en especial. \xBFQu\xE9 tal unos caramelitos para relajarte?"
+  - posicion: 1
+    nombre: Yo
+    texto: "No lo s\xE9, no tengo dinero ahora mismo, \xBFsabes?"
+  - posicion: 2
+    nombre: Desconocido
+    texto: "No te preocupes, es una muestra gratis. Adem\xE1s, cuanto m\xE1s lo conozcas,
+      m\xE1s gano yo."
+  - posicion: 1
+    nombre: Yo
+    texto: "Est\xE1 bien, pero no es peligroso, \xBFverdad?"
+  - posicion: 2
+    nombre: Desconocido
+    texto: "\xA1Vamos, para nada! He tenido tantas consideraciones contigo y \xBFas\xED
+      me lo agradeces?"
+  - posicion: 1
+    nombre: Yo
+    texto: "Mmm... Est\xE1 bien. \xBFD\xF3nde nos vemos?"
+  - posicion: 2
+    nombre: Desconocido
+    texto: "Cerca del gran \xE1rbol, al lado del r\xEDo, por la noche."
+--- !u!65 &500796915
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500796912}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &502502465
 GameObject:
   m_ObjectHideFlags: 0
@@ -4881,6 +5149,21 @@ MonoBehaviour:
   exposicionSkyboxObjetivo: 0.3
   duracionTransicion: 4
   sistemaMusica: {fileID: 1971889367}
+  eventoPildoraUtilizada:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2096073496}
+        m_TargetAssemblyTypeName: Uso_obligatorio_controller, Assembly-CSharp
+        m_MethodName: RegistrarUsoPildora
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   jugador: {fileID: 21418399}
   sonidosAleatorios:
   - {fileID: 502502465}
@@ -5479,6 +5762,88 @@ Terrain:
   m_EnableTreesAndDetailsRayTracing: 0
   m_EnableHeightmapLODFrustumCulling: 1
   m_TreeMotionVectorModeOverride: 3
+--- !u!1 &649592159
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 649592160}
+  - component: {fileID: 649592162}
+  - component: {fileID: 649592161}
+  m_Layer: 0
+  m_Name: Activar_dialogo_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &649592160
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649592159}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -616, y: -28, z: -2546}
+  m_LocalScale: {x: 1200, y: 200, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1278223152}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &649592161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649592159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be0c25ecdb50ee94e9c07703e0f01a14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Activar_dialogo_controller
+  sistemaDialogos: {fileID: 1485078613}
+  dialogos:
+  - posicion: 1
+    nombre: Yo
+    texto: "Estoy agotado. El trabajo, mi mam\xE1, los estudios... No puedo m\xE1s."
+  - posicion: 1
+    nombre: Yo
+    texto: "Pero s\xE9 que todo valdr\xE1 la pena con un poco m\xE1s de esfuerzo."
+  - posicion: 1
+    nombre: Yo
+    texto: "Mi mam\xE1 se esforz\xF3 mucho para darme esta oportunidad. No puedo
+      decepcionarla, no puedo... No puedo..."
+  activarUnaSolaVez: 1
+  controladorUsoPildora: {fileID: 0}
+  controladorDia: {fileID: 253483594}
+  diaNecesario: 1
+--- !u!65 &649592162
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649592159}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &652739111 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 71d382ac37190bb4cbe3073d6abcd014, type: 3}
@@ -7500,6 +7865,10 @@ Transform:
   - {fileID: 687951011}
   - {fileID: 1525515412}
   - {fileID: 728798298}
+  - {fileID: 1429671908}
+  - {fileID: 2096073495}
+  - {fileID: 1095784284}
+  - {fileID: 253483595}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &978426140
@@ -8623,6 +8992,76 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1054043503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1095784283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1095784284}
+  - component: {fileID: 1095784285}
+  m_Layer: 0
+  m_Name: Pildora_controller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1095784284
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1095784283}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 968248009}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1095784285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1095784283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 037e59f507acebf43b9afa860d7fd71b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pildoras_controller
+  renderizadorNubes: {fileID: 0}
+  intensidadArcoirisObjetivo: 1
+  luzEscena: {fileID: 0}
+  colorLuzObjetivo: {r: 1, g: 1, b: 1, a: 1}
+  intensidadLuzObjetivo: 0.2
+  rangoLuzObjetivo: 10
+  anguloSpotObjetivo: 60
+  colorAmbientalObjetivo: {r: 0.06, g: 0.08, b: 0.15, a: 1}
+  modificarExposicionSkybox: 0
+  exposicionSkyboxObjetivo: 0.3
+  duracionTransicion: 4
+  sistemaMusica: {fileID: 0}
+  eventoPildoraUtilizada:
+    m_PersistentCalls:
+      m_Calls: []
+  jugador: {fileID: 0}
+  sonidosAleatorios: []
+  radioAlrededorJugador: 15
+  maxSonidosSimultaneos: 3
+  esperaPrimeraReproduccion: 25
+  intervaloInicial: 15
+  reduccionIntervalo: 2
+  intervaloMinimo: 4
+  distanciaMinimaAudio: 1
+  distanciaMaximaAudio: 25
+  alturaSonido: 0
 --- !u!1 &1103627694 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7651519935007929586, guid: f9e88e684c8a64b4087edf7187c7fc9e, type: 3}
@@ -10242,6 +10681,40 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4753713205229766, guid: 17c7e6b693184f14cb53671468e7d7e5, type: 3}
   m_PrefabInstance: {fileID: 1598107368}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1278223151
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1278223152}
+  m_Layer: 0
+  m_Name: Eventos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1278223152
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1278223151}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 721.0302, y: 175.7092, z: 2991.4631}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 500796913}
+  - {fileID: 649592160}
+  - {fileID: 234311488}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1281970604
 GameObject:
   m_ObjectHideFlags: 0
@@ -11555,6 +12028,56 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1425738265}
   m_CullTransparentMesh: 1
+--- !u!1 &1429671907
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1429671908}
+  - component: {fileID: 1429671909}
+  m_Layer: 0
+  m_Name: Llamada_controller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1429671908
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1429671907}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 968248009}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1429671909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1429671907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bedae652ed7c3044faf00c2199f8720c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Llamada_controller
+  inventario: {fileID: 53683117}
+  sistemaDialogos: {fileID: 1485078613}
+  iconoTelefono: {fileID: 580507634}
+  colorAviso: {r: 0.8867924, g: 0.19173495, b: 0, a: 1}
+  velocidadParpadeo: 3
+  aumentoTamano: 5
 --- !u!1001 &1437456483
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12104,7 +12627,7 @@ MonoBehaviour:
   nombreIzquierda: {fileID: 2062551986}
   nombreDerecha: {fileID: 109751565}
   textoDialogo: {fileID: 1793231928}
-  teclaContinuar: 121
+  teclaContinuar: 101
   velocidadTexto: 0.04
 --- !u!4 &1485078614
 Transform:
@@ -13659,8 +14182,11 @@ MonoBehaviour:
   sistemaDialogos: {fileID: 1485078613}
   nombrePersonaje: Desconocido
   mensajes:
-  - asd
-  - asdasdas
+  - "Como promet\xED, aqu\xED tienes una peque\xF1a ayuda para esos d\xEDas de angustia."
+  - "No hace falta que me agradezcas. Solo te pedir\xEDa un favor: intenta difundirlo
+    discretamente en esa clase que ya sabes."
+  - "Me enter\xE9 por el profesor de *********** de que est\xE1s a punto de desaprobar
+    el curso y perder tu beca."
   inventario: {fileID: 53683117}
 --- !u!136 &1692982610
 CapsuleCollider:
@@ -15987,6 +16513,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1284464241}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2096073494
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2096073495}
+  - component: {fileID: 2096073496}
+  m_Layer: 0
+  m_Name: Uso_pildora_controller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2096073495
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096073494}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 968248009}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2096073496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096073494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca694c9e7006ff4f98e65b68ca4e712, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Uso_obligatorio_controller
 --- !u!4 &2129454428 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4753713205229766, guid: 17c7e6b693184f14cb53671468e7d7e5, type: 3}
@@ -16199,6 +16769,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8011237055477771006, guid: ce6680a19810f1b4f8778bf71d1a7489, type: 3}
+      propertyPath: controladorDia
+      value: 
+      objectReference: {fileID: 253483594}
+    - target: {fileID: 8011237055477771006, guid: ce6680a19810f1b4f8778bf71d1a7489, type: 3}
       propertyPath: transicionHora
       value: 
       objectReference: {fileID: 53683118}
@@ -16206,6 +16780,14 @@ PrefabInstance:
       propertyPath: personajeTrabajo
       value: 
       objectReference: {fileID: 1692982606}
+    - target: {fileID: 8011237055477771006, guid: ce6680a19810f1b4f8778bf71d1a7489, type: 3}
+      propertyPath: controladorPildora
+      value: 
+      objectReference: {fileID: 580507636}
+    - target: {fileID: 8011237055477771006, guid: ce6680a19810f1b4f8778bf71d1a7489, type: 3}
+      propertyPath: controladorUsoPildora
+      value: 
+      objectReference: {fileID: 2096073496}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16304,3 +16886,4 @@ SceneRoots:
   - {fileID: 1692982605}
   - {fileID: 1052485107}
   - {fileID: 1196556906}
+  - {fileID: 1278223152}

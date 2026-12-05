@@ -117,4 +117,5 @@ public class Transicion_puerta : MonoBehaviour
 
         grupoCanvas.alpha = valorFinal;
     }
+
 }

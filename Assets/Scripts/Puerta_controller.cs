@@ -17,10 +17,28 @@ public class Puerta_controller : Interactuable_controller
     [Header("Personaje del trabajo")]
     [SerializeField] private GameObject personajeTrabajo;
 
+    [Header("Uso obligatorio de la pildora")]
+    [SerializeField] private Uso_obligatorio_controller controladorUsoPildora;
+
+    [Header("Restauracion del efecto de la pildora")]
+    [SerializeField] private Pildoras_controller controladorPildora;
+
+    [Header("Control de los dias")]
+    [SerializeField] private Dia_controller controladorDia;
     public override string TextoInteraccion
     {
         get
         {
+            if (numeroPuerta == 3 &&
+    (controladorUsoPildora == null ||
+     controladorUsoPildora.UsoPendiente))
+            {
+                return "Debo tomar la pildora";
+            }
+
+            if (Llamada_controller.BloqueaPuertas)
+                return "Contesta el telefono";
+
             if (historia == null)
                 return textoInteraccion;
 
@@ -35,10 +53,14 @@ public class Puerta_controller : Interactuable_controller
     {
         get
         {
-            return historia != null &&
+            return (numeroPuerta != 3 ||
+ (controladorUsoPildora != null &&
+  !controladorUsoPildora.UsoPendiente)) &&
+                historia != null &&
                    transicionHora != null &&
                    iluminacion != null &&
                    !transicionHora.TransicionEnCurso &&
+                   !Llamada_controller.BloqueaPuertas &&
                    historia.PuedeUsarPuerta(numeroPuerta);
         }
     }
@@ -66,7 +88,13 @@ public class Puerta_controller : Interactuable_controller
 
             historia.RegistrarCambioPuerta(numeroPuerta);
 
-            Debug.Log("Se completo la transicion de la puerta " + numeroPuerta);
+            if (numeroPuerta == 3 &&
+                controladorDia != null &&
+                controladorDia.DiaActual == 2)
+            {
+                historia.ReiniciarProgresoPuertas();
+            }
+
         });
     }
 
@@ -84,12 +112,16 @@ public class Puerta_controller : Interactuable_controller
 
             case 3:
                 iluminacion.AplicarManana();
-                break;
 
-            default:
-                Debug.LogWarning(
-                    "No hay un horario configurado para la puerta " + numeroPuerta
-                );
+                if (controladorPildora != null)
+                {
+                    controladorPildora.RestaurarEfecto();
+                }
+
+                if (controladorDia != null)
+                {
+                    controladorDia.CambiarDia(2);
+                }
                 break;
         }
     }
@@ -99,15 +131,20 @@ public class Puerta_controller : Interactuable_controller
         if (personajeTrabajo == null)
             return;
 
-        if (numeroPuerta == 2)
+        if (numeroPuerta == 2 &&
+            controladorDia != null &&
+            controladorDia.DiaActual == 1)
         {
             personajeTrabajo.SetActive(true);
-            Debug.Log("El personaje del trabajo ha aparecido.");
+
+            Debug.Log("El personaje del trabajo ha aparecido por primera vez.");
         }
         else if (numeroPuerta == 3)
         {
             personajeTrabajo.SetActive(false);
-            Debug.Log("El personaje del trabajo ha desaparecido.");
+
+            Debug.Log("El personaje del trabajo ha desaparecido definitivamente.");
         }
     }
+
 }

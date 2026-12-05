@@ -6,6 +6,10 @@ using UnityEngine.Events;
 
 public class Inventario_hud : MonoBehaviour
 {
+
+    [Header("Evento al desbloquear la pildora")]
+    [SerializeField] private UnityEvent eventoPildoraDesbloqueada;
+
     [Header("Contornos de las ranuras")]
     [SerializeField] private Outline[] contornosRanuras;
 
@@ -121,7 +125,10 @@ public class Inventario_hud : MonoBehaviour
 
         if (indiceSeleccionado == indiceRanuraPildora)
             MostrarNombreObjeto();
+
+        eventoPildoraDesbloqueada?.Invoke();
     }
+
 
     private void ActualizarIconoPildora(bool mostrar)
     {

@@ -21,4 +21,5 @@ public abstract class Interactuable_controller : MonoBehaviour
     }
 
     public abstract void Interactuar();
+
 }

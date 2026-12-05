@@ -111,4 +111,5 @@ public class Interaccion_controller : MonoBehaviour
             textoInteraccion.gameObject.SetActive(false);
         }
     }
+
 }
